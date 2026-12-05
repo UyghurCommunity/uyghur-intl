@@ -1,6 +1,6 @@
 {
   "name": "@uyghurcommunity/intl",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Uyghur message formatting: ICU-style messages whose inserted values take the right suffix, Uyghur lists, number words and ordinals. Built on @uyghurcommunity/grammar.",
   "type": "module",
   "main": "./src/index.js",

@@ -5,6 +5,9 @@ import { lastNumberWord } from './numbers.js';
 const ARABIC_LETTER = /[\u0621-\u064A\u066E-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\uFB50-\uFDFF\uFE70-\uFEFF]/;
 const LTR_LETTER = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF]/;
 const DIGIT = /[0-9٠-٩۰-۹]/;
+// A sign directly before a digit: in right-to-left text, the bidi algorithm puts the
+// minus of «-5» on the far side of the digits (it displays as «5-»), unless the number is isolated.
+const SIGNED_NUMBER = /(^|[^0-9٠-٩۰-۹])[-+\u2212][0-9٠-٩۰-۹]/;
 const CLOSING = /[)\]»"'”’]+$/;
 
 /**
@@ -36,16 +39,17 @@ export const FSI = '⁨';
 export const PDI = '⁩';
 
 /**
- * Wrap text that contains left-to-right letters in Unicode bidi isolates, so a
- * Latin name or URL inside a Uyghur sentence keeps its own direction and does
- * not reorder the words around it.
+ * Wrap text in Unicode bidi isolates when it would otherwise be reordered
+ * inside a Uyghur sentence: text with left-to-right letters (a Latin name, a
+ * URL), and signed numbers, whose minus sign would otherwise show on the
+ * wrong side (-5 displayed as 5-).
  *
  * @param {string} text
  * @param {'auto'|'always'|'never'} [mode]
  */
 export function isolate(text, mode = 'auto') {
   if (mode === 'never' || text === '') return text;
-  if (mode === 'always' || LTR_LETTER.test(text)) return `${FSI}${text}${PDI}`;
+  if (mode === 'always' || LTR_LETTER.test(text) || SIGNED_NUMBER.test(text)) return `${FSI}${text}${PDI}`;
   return text;
 }
 
@@ -54,7 +58,7 @@ export function isolate(text, mode = 'auto') {
  * sentence: a name, a file name, a number, a formatted date. The suffix joins
  * the value's last word.
  *
- * - A Uyghur last word is inflected by @uyghurcommunity/grammar: «ئۆي» → «ئۆيىدە».
+ * - A Uyghur last word is inflected by @uyghurcommunity/grammar: «ئۆي» → «ئۆيدە».
  * - Digits take the suffix of the word they are read with, after `numberJoiner`
  *   (a space by default): 100 is read يۈز, so «100 دىن»; 2026 ends in ئالتە, so «2026 گە».
  * - A last word in another script (a Latin product name, a code) does not show

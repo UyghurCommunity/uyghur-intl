@@ -69,8 +69,9 @@ The suffix joins the value's last word:
   and the choice is reported as uncertain. Possessives on such words are refused;
   write the possessive in the message instead.
 
-Values containing left-to-right letters are wrapped in Unicode isolates (FSI…PDI),
-so a Latin name doesn't reorder the sentence around it. Set `isolate: 'never'`
+Values containing left-to-right letters, and signed numbers, are wrapped in Unicode
+isolates (FSI…PDI). A Latin name then doesn't reorder the sentence around it, and
+−5 keeps its minus on the left instead of displaying as 5−. Set `isolate: 'never'`
 to turn this off, or `'always'` to isolate every value.
 
 ## A catalog

@@ -61,6 +61,14 @@ test('values in other scripts: isolated, back harmony by default, reported as un
   assert.equal(inflectValue('GitHub', { case: 'locative', harmony: 'front', isolate: 'never' }), 'GitHub دە');
   assert.throws(() => inflectValue('GitHub', { possessor: '3' }), /possessive/);
   assert.equal(isolate('قەشقەر'), 'قەشقەر');
+  // A signed number is isolated so its minus stays on the left of the digits in RTL text.
+  assert.equal(isolate('-5'), `${FSI}-5${PDI}`);
+  assert.equal(isolate('\u22125'), `${FSI}\u22125${PDI}`);
+  assert.equal(isolate('5'), '5');
+  assert.equal(isolate('2026-يىل'), '2026-يىل');
+  assert.equal(formatMessage('ھاۋا {t} گرادۇس', { t: -5 }), `ھاۋا ${FSI}-5${PDI} گرادۇس`);
+  assert.equal(formatMessage('{t, noun, ablative}', { t: -5 }), `${FSI}-5${PDI} تىن`);
+  assert.equal(formatMessage('{t} گرادۇس', { t: 12 }), '12 گرادۇس');
   assert.equal(isolate('قەشقەر', 'always'), `${FSI}قەشقەر${PDI}`);
 });
 
