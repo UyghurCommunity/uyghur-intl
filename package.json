@@ -1,0 +1,59 @@
+{
+  "name": "@uyghurcommunity/intl",
+  "version": "0.1.0",
+  "description": "Uyghur message formatting: ICU-style messages whose inserted values take the right suffix, Uyghur lists, number words and ordinals. Built on @uyghurcommunity/grammar.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/index.js && node -e \"import('./src/index.js').then(m => { if (typeof m.formatMessage !== 'function') process.exit(1) })\"",
+    "validate": "node scripts/check-against-wiki.mjs"
+  },
+  "keywords": [
+    "uyghur",
+    "i18n",
+    "l10n",
+    "intl",
+    "messageformat",
+    "icu",
+    "localization",
+    "grammar",
+    "number-to-words",
+    "rtl",
+    "arabic-script"
+  ],
+  "author": "UyghurCommunity",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UyghurCommunity/uyghur-intl.git"
+  },
+  "homepage": "https://github.com/UyghurCommunity/uyghur-intl#readme",
+  "bugs": "https://github.com/UyghurCommunity/uyghur-intl/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@uyghurcommunity/grammar": "^0.1.0"
+  },
+  "devDependencies": {
+    "@uyghurcommunity/spell-lexicon-wiki": "^0.1.0"
+  }
+}
